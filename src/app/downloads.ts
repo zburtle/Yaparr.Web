@@ -51,10 +51,16 @@ const flatpak: Download = {
   url: FLATPAK_REF,
 };
 
+const setupIn = (release: Release) => release.assets.some(a => /-x64-setup\.exe$/.test(a.name));
+
 function describe(asset: Asset, release: Release): Download | null {
   const size = megabytes(asset.size);
   const v = `v${release.version}`;
-  if (asset.name.endsWith('.msi')) return { label: 'Windows installer', detail: [v, 'x64', size].filter(Boolean).join(' · '), url: asset.url };
+  // Velopack's installer: per user, no wizard, and the app updates itself in place.
+  if (/-x64-setup\.exe$/.test(asset.name)) return { label: 'Windows installer', detail: [v, 'x64', size].filter(Boolean).join(' · '), url: asset.url };
+  // The MSI stays for those who deploy software with MSIs. It moves itself to the installer above with its first update.
+  if (asset.name.endsWith('.msi'))
+    return { label: setupIn(release) ? 'Windows installer (MSI)' : 'Windows installer', detail: [v, 'x64', size].filter(Boolean).join(' · '), url: asset.url };
   if (asset.name.endsWith('.apk'))
     return {
       label: 'Android app',
@@ -76,12 +82,16 @@ export function downloadsFor(platform: Platform, release: Release | null, androi
   const all = [android, release]
     .flatMap(r => (r ? r.assets.map(a => ({ asset: a, d: describe(a, r) })) : []))
     .filter((x): x is { asset: Asset; d: Download } => x.d !== null);
+  const setup = all.find(x => /-x64-setup\.exe$/.test(x.asset.name))?.d;
   const msi = all.find(x => x.asset.name.endsWith('.msi'))?.d;
   const debs = all.filter(x => x.asset.name.endsWith('.deb'));
   const apk = all.find(x => x.asset.name.endsWith('.apk'))?.d;
   const myDeb = debs.find(x => x.asset.name.includes(platform.arch === 'arm64' ? '_arm64.' : '_amd64.'))?.d;
-  const windows: Download = msi ?? { label: 'Windows installer', detail: 'From the releases page', url: RELEASES_PAGE };
-  const rest = (without: Download | undefined | null) => [windows, flatpak, ...debs.map(x => x.d), ...(apk ? [apk] : [])].filter(d => d !== without);
+  const windows: Download = setup ?? msi ?? { label: 'Windows installer', detail: 'From the releases page', url: RELEASES_PAGE };
+  // With Velopack's installer offered first, the MSI comes right after it.
+  const msiToo = setup && msi ? [msi] : [];
+  const rest = (without: Download | undefined | null) =>
+    [windows, ...msiToo, flatpak, ...debs.map(x => x.d), ...(apk ? [apk] : [])].filter(d => d !== without);
 
   if (platform.os === 'windows') return { primary: windows, others: rest(windows) };
   // Where the release has no Android package, a phone gets the list like any other system that has no build of its own.

@@ -119,3 +119,40 @@ describe('the Android releases', () => {
     expect(plan.primary?.url).toBe(dl + 'Yaparr-1.33.0.apk');
   });
 });
+
+describe('the Windows installer that updates itself', () => {
+  const vdl = 'https://github.com/zburtle/Yaparr/releases/download/v1.130.0/';
+  const withSetup = parseRelease({
+    tag_name: 'v1.130.0',
+    assets: [
+      { name: 'Yaparr-1.130.0-x64.msi', size: 77294031, browser_download_url: vdl + 'Yaparr-1.130.0-x64.msi' },
+      { name: 'Yaparr-1.130.0-x64-setup.exe', size: 82063977, browser_download_url: vdl + 'Yaparr-1.130.0-x64-setup.exe' },
+      { name: 'Yaparr.Desktop-1.130.0-full.nupkg', size: 74500201, browser_download_url: vdl + 'Yaparr.Desktop-1.130.0-full.nupkg' },
+      { name: 'releases.win.json', size: 262, browser_download_url: vdl + 'releases.win.json' },
+      { name: 'yaparr_1.130.0_amd64.deb', size: 40242670, browser_download_url: vdl + 'yaparr_1.130.0_amd64.deb' },
+    ],
+  });
+
+  it('is what Windows gets first, with the MSI right after it', () => {
+    const plan = downloadsFor({ os: 'windows', arch: 'x64' }, withSetup);
+    expect(plan.primary?.url).toBe(vdl + 'Yaparr-1.130.0-x64-setup.exe');
+    expect(plan.primary?.label).toBe('Windows installer');
+    expect(plan.others[0].url).toBe(vdl + 'Yaparr-1.130.0-x64.msi');
+    expect(plan.others[0].label).toBe('Windows installer (MSI)');
+  });
+
+  it('lists both for other systems, and never the update package or its list', () => {
+    const plan = downloadsFor({ os: 'linux', arch: 'x64' }, withSetup);
+    const urls = plan.others.map(d => d.url);
+    expect(urls).toContain(vdl + 'Yaparr-1.130.0-x64-setup.exe');
+    expect(urls).toContain(vdl + 'Yaparr-1.130.0-x64.msi');
+    expect(urls.some(u => u.endsWith('.nupkg') || u.endsWith('.json'))).toBe(false);
+  });
+
+  it('leaves a release without it as it was: the MSI is the Windows installer', () => {
+    const plan = downloadsFor({ os: 'windows', arch: 'x64' }, parseRelease(json));
+    expect(plan.primary?.label).toBe('Windows installer');
+    expect(plan.primary?.url).toBe(dl + 'Yaparr-1.33.0-x64.msi');
+    expect(plan.others.map(d => d.label)).not.toContain('Windows installer (MSI)');
+  });
+});
