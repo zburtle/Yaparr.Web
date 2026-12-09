@@ -21,6 +21,17 @@ describe('Privacy', () => {
     expect(text).toContain('is ended at Polar');
   });
 
+  it('says that logs are sent unless turned off, what is never in them, and how long they are kept', async () => {
+    await TestBed.configureTestingModule({ imports: [Privacy] }).compileComponents();
+    const f = TestBed.createComponent(Privacy);
+    f.detectChanges();
+    const text = (f.nativeElement as HTMLElement).textContent!.replace(/\s+/g, ' ');
+    expect(text).toContain('on unless you turn it off');
+    expect(text).toContain('your messages, pictures, voice or shared screen');
+    expect(text).toContain('after 14 days');
+    expect(text).not.toContain('it leaves only if you choose to share it');   // the old promise, no longer true
+  });
+
   it('says what Yaparr Cloud emails, who delivers it, and that it never sends anything else', async () => {
     await TestBed.configureTestingModule({ imports: [Privacy] }).compileComponents();
     const f = TestBed.createComponent(Privacy);

@@ -7,19 +7,43 @@ import { REPO } from './downloads';
   template: `
     <section class="wrap prose">
       <h1>Yaparr privacy policy</h1>
-      <p class="muted">Last changed: 23 November 2026.</p>
+      <p class="muted">Last changed: 9 December 2026.</p>
 
       <p>
         <strong>In short.</strong> Yaparr sends your messages, pictures, voice and shared screens directly between you and the
         people you talk to. When someone is offline and you have a Yaparr Cloud account, a copy of your messages also waits for
-        them on Yaparr Cloud, locked so that we cannot read it. We do not use ads, trackers or analytics.
+        them on Yaparr Cloud, locked so that we cannot read it. The app also sends us logs to help fix problems, which you can turn
+        off. We do not use ads, trackers or analytics.
       </p>
 
       <h2>What stays on your devices</h2>
       <p>
         Your messages, pictures, rooms, blocks and settings are stored on your devices. A diagnostics log is kept on the device;
-        it leaves only if you choose to share it.
+        it leaves if you choose to share it, or with the logs the app sends us (below).
       </p>
+
+      <h2>Logs sent to us (on unless you turn it off)</h2>
+      <p>
+        To help us fix problems with calls and screen sharing, the app sends its recent log to us, at cloud.yaparr.com, when a
+        call or screen share ends, when something fails, when you close the app and after a crash, and when you ask it to. You do
+        not need an account for this. To stop it, turn off sending logs to the developer in Settings, under About.
+      </p>
+      <ul>
+        <li>
+          <strong>What is in it:</strong> what the app did, how your calls, shares and connections went, the version of the app and
+          of your system, anything you write about a problem, and your name if you type one for this.
+        </li>
+        <li>
+          <strong>What is never in it:</strong> your messages, pictures, voice or shared screen. Before anything is sent, the app
+          removes keys and passwords, shortens ids and network addresses, and hides the names of the people and rooms it knows. A
+          very short name, or one the app does not know, can be left in.
+        </li>
+        <li>
+          <strong>What we do with it:</strong> we use it only to find and fix problems, do not sell or share it, and delete it
+          after 14 days. Our server sees the address a log comes from, to limit how often one can be sent, and does not keep that
+          address with the log.
+        </li>
+      </ul>
 
       <h2>What the people you talk to see</h2>
       <p>
