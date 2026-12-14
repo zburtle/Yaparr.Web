@@ -25,6 +25,7 @@ import { REPO } from './downloads';
           <a [href]="repo + '/releases'">Releases</a>
           <a href="https://flatpak.yaparr.com">Flatpak repository</a>
           <a routerLink="/privacy">Privacy</a>
+          <a routerLink="/code-signing">Code signing policy</a>
           <a [href]="repo + '/blob/master/docs/security.md'">Security</a>
           <a [href]="repo + '/issues'">Report a problem</a>
         </nav>
