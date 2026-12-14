@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { CodeSigning } from './code-signing';
 import { Guide } from './guide';
 import { GuideCloud } from './guide-cloud';
 import { Home } from './home';
@@ -21,5 +22,6 @@ export const routes: Routes = [
   { path: 'subscribe', component: Subscribe, title: 'Yaparr Cloud subscription · Yaparr' },
   { path: 'subscribe/thanks', component: SubscribeThanks, title: 'Thank you · Yaparr' },
   { path: 'privacy', component: Privacy, title: 'Privacy policy · Yaparr' },
+  { path: 'code-signing', component: CodeSigning, title: 'Code signing policy · Yaparr' },
   { path: '**', redirectTo: '' },
 ];
