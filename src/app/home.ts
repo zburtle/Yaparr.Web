@@ -18,6 +18,10 @@ import { HowItWorks } from './how-it-works';
           no signup and no company's server between you.
         </p>
         <app-downloads />
+        <p class="signing">
+          Windows code signing is being set up: free code signing provided by SignPath.io, certificate by SignPath Foundation.
+          <a routerLink="/code-signing">Code signing policy</a>
+        </p>
       </div>
     </section>
 

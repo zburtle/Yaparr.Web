@@ -41,6 +41,7 @@ h2 { font-size: 1.75rem; }
 .button.secondary { background: transparent; color: var(--accent-strong); border: 2px solid var(--accent); }
 .button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .downloads .meta { margin: .75rem 0 0; color: var(--muted); font-size: .9rem; }
+.signing { margin: 1rem 0 0; color: var(--muted); font-size: .85rem; }
 .others { margin: 1rem auto 0; max-width: 28rem; text-align: left; }
 .others summary { cursor: pointer; text-align: center; color: var(--muted); font-size: .9rem; }
 .others ul { list-style: none; padding: 0; margin: .75rem 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
